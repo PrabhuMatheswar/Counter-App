@@ -1,0 +1,42 @@
+<html>
+<head>
+  <title>Counter App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="counter-container">
+    <h1 id="count">0</h1>
+    <button class="btn decrease">Decrease</button>
+    <button class="btn reset">Reset</button>
+    <button class="btn increase">Increase</button>
+  </div>
+  <script>
+    let count = 0;
+    const countEl = document.getElementById("count");
+    const buttons = document.querySelectorAll(".btn");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.classList.contains("increase")) {
+          count++;
+        } else if (btn.classList.contains("decrease")) {
+          count--;
+        } else {
+          count = 0;
+        }
+        countEl.textContent = count;
+
+        // Change color dynamically
+        if (count > 0) {
+          countEl.style.color = "green";
+        } else if (count < 0) {
+          countEl.style.color = "red";
+        } else {
+          countEl.style.color = "black";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
